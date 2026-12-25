@@ -1,0 +1,7 @@
+#!/bin/bash
+
+for i in $(find . -name '*.mp3'); do
+	if [ ! -e "$i.wav" ]; then
+		ffmpeg -i $i $i.wav;
+	fi
+done

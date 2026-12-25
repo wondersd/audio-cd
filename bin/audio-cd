@@ -1,0 +1,11 @@
+#!/bin/bash -e
+
+podman run \
+  --rm \
+  -it \
+  --security-opt label=disable \
+  --workdir=$(pwd) \
+  --device=/dev/sr0 \
+  -v $HOME:$HOME \
+  audio-cd \
+  $@

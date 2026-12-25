@@ -1,0 +1,11 @@
+#!/bin/bash -e
+
+IFS=$'\n'
+
+for i in $(find . -name '*.wav' | grep -v normalized); do
+	file=$(basename "$i");
+	if [ ! -e "normalized-$file" ]; then
+		cp "$file" "normalized-$file";
+		normalize-audio -m "normalized-$file"
+	fi
+done

@@ -1,0 +1,24 @@
+#!/bin/bash
+
+IFS=$'\n'
+
+# lowercase extensions
+for i in $(find . -name '*.MP3'); do
+	mv "$i" "`basename "$i" .MP3`.mp3";
+done
+
+# lowercase filenames
+for i in *.[Mm][Pp]3; do
+	new_name=$(echo $i | tr '[A-Z]' '[a-z]')
+	if [ "$i" != "$new_name" ]; then
+		mv "$i" "$new_name";
+	fi
+done 
+
+# convert spaces to underscore _
+for f in *.mp3; do
+	new_name=$(echo $f | tr ' ' '_');
+	if [ "$f" != "$new_name" ]; then
+		mv "$f" "$new_name";
+	fi
+done

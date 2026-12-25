@@ -1,0 +1,15 @@
+#!/bin/bash -e
+
+IFS=$'\n'
+
+cat > cd.toc <<EOF
+CD_DA
+
+$(for i in $(find . -name '*.wav' | grep normalized); do
+	file=$(basename "$i");
+	echo "TRACK AUDIO"
+	echo "AUDIOFILE \"$file\" 0"
+	echo
+done
+)
+EOF

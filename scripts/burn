@@ -1,0 +1,5 @@
+#!/bin/bash -e
+
+IFS=$'\n'
+
+cdrdao write cd.toc
